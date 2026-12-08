@@ -24,11 +24,15 @@ for background. What remains in `src/Mod/Part/App` after the sync is small:
   OCCT 8.0.0-rc4 build this fork targets — see
   [Step 3, Build the Part module first](#3-build-the-part-module-first) below.
 
-**Fork synced to upstream `d170797279` (2026-11-10).** Previous sync: `d648b7b5ae`
-(2026-08-04). The 2026-11 sync merged cleanly in `src/Mod/Part/App`; the residual
-patches and rc4 guard above all survived unchanged. It moved FreeCAD from 26.3.0
-to 27.1.0 (upstream dropped Qt5 and OCCT < 7.6 support); embedded Python (3.13.5),
-Qt (6.11.1) and OCCT (8.0.0-rc4) were unchanged.
+**Fork synced to upstream `005e2ef2dc` (2026-12-08).** Previous syncs: `d170797279`
+(2026-11-10), `d648b7b5ae` (2026-08-04). The 2026-12 sync (220 upstream commits)
+merged cleanly in `src/Mod/Part/App`; the residual patches and rc4 guard above all
+survived unchanged. No configure-flag or dependency drift; FreeCAD (27.1.0),
+embedded Python (3.13.5), Qt and OCCT (8.0.0-rc4) were unchanged. Upstream now
+requests `LinguistTools` unconditionally itself, so the fork's `SetupQt.cmake`
+residual is reduced to `qt6_add_translation` and the headless TechDraw Qt components.
+The 2026-11 sync moved FreeCAD from 26.3.0 to 27.1.0 (upstream dropped Qt5 and
+OCCT < 7.6 support).
 
 This means:
 
@@ -88,7 +92,7 @@ headless or not. `LinguistTools` is only shipped by the full `qt` formula — th
 "clean up" the `qt` dependency in favor of `qtbase` alone; configure will fail with
 `Unknown CMake command "qt6_add_translation"` if you do. (The fork's own
 `cMake/FreeCAD_Helpers/SetupQt.cmake` now requests `LinguistTools` unconditionally —
-see commit `b4e99de1` — so no extra CMake flag is needed to make this work; you only
+see commit `b4e99de1`; since the 2026-12 sync upstream does the same itself — so no extra CMake flag is needed to make this work; you only
 need the Homebrew package present.)
 
 ---
@@ -125,8 +129,8 @@ git submodule update --init --recursive
 
 ### 2. Configure
 
-This is the configuration that produced the working build after the 2026-11 upstream
-sync (fork synced to upstream `d170797279`). It targets headless use (no GUI) and
+This is the configuration that produced the working build after the 2026-12 upstream
+sync (fork synced to upstream `005e2ef2dc`; unchanged since the 2026-11 sync). It targets headless use (no GUI) and
 uses the custom OCCT. The FEM pipeline drives gmsh and ccx directly from Python —
 FreeCAD's FEM/Mesh modules are not needed and must be kept OFF:
 
@@ -489,11 +493,15 @@ for simple shapes (vs 5000–10000ms previously).
 
 ## Keeping the fork up to date
 
-**Fork synced to upstream `d170797279` (2026-11-10).** Previous sync: `d648b7b5ae`
-(2026-08-04). The 2026-11 sync merged cleanly in `src/Mod/Part/App`; the residual
-patches and rc4 guard above all survived unchanged. It moved FreeCAD from 26.3.0
-to 27.1.0 (upstream dropped Qt5 and OCCT < 7.6 support); embedded Python (3.13.5),
-Qt (6.11.1) and OCCT (8.0.0-rc4) were unchanged. That sync merged (rather than
+**Fork synced to upstream `005e2ef2dc` (2026-12-08).** Previous syncs: `d170797279`
+(2026-11-10), `d648b7b5ae` (2026-08-04). The 2026-12 sync (220 upstream commits)
+merged cleanly in `src/Mod/Part/App`; the residual patches and rc4 guard above all
+survived unchanged. No configure-flag or dependency drift; FreeCAD (27.1.0),
+embedded Python (3.13.5), Qt and OCCT (8.0.0-rc4) were unchanged. Upstream now
+requests `LinguistTools` unconditionally itself, so the fork's `SetupQt.cmake`
+residual is reduced to `qt6_add_translation` and the headless TechDraw Qt components.
+The 2026-11 sync moved FreeCAD from 26.3.0 to 27.1.0 (upstream dropped Qt5 and
+OCCT < 7.6 support). That sync merged (rather than
 rebased) ~1,700 upstream commits, including upstream's official OCCT 7/8 support,
 which superseded this fork's old bespoke OCCT-RC patch set (see
 [Overview](#overview) and `OCCT_RC_PATCH_NOTES.md`'s historical banner). Future
