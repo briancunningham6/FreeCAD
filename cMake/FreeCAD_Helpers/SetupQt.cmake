@@ -1,11 +1,6 @@
 # -------------------------------- Qt --------------------------------
 
-set(FREECAD_QT_COMPONENTS Core Concurrent Network Xml)
-
-# LinguistTools (qt6_add_translation) is required unconditionally: App/CMakeLists.txt
-# calls qt_find_and_add_translation() regardless of BUILD_GUI (since upstream commit
-# 6a259f948a moved translation setup from Gui into App).
-list (APPEND FREECAD_QT_COMPONENTS LinguistTools)
+set(FREECAD_QT_COMPONENTS Core Concurrent Network Xml LinguistTools)
 set(Qt6Core_MOC_EXECUTABLE Qt6::moc)
 
 if(BUILD_GUI)
