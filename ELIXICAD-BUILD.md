@@ -159,7 +159,7 @@ cmake -S . -B build \
   -DBUILD_INSPECTION=OFF \
   -DBUILD_REVERSEENGINEERING=OFF \
   -DBUILD_OPENSCAD=OFF \
-  -DBUILD_SPREADSHEET=OFF \
+  -DBUILD_SPREADSHEET=ON \
   -DBUILD_IMPORT=OFF \
   -DBUILD_MATERIAL=ON \
   -DMEDFILE_INCLUDE_DIRS=/opt/homebrew/Cellar/med-file@5.0.0_py313/5.0.0_1/include \
@@ -197,7 +197,14 @@ cmake -S . -B build \
 > `<sdk>/usr/lib/libz.tbd` exists. The default generator (Unix Makefiles) is
 > used; Ninja is not installed.
 >
-> `BUILD_ASSEMBLY=OFF` — requires `BUILD_SPREADSHEET=ON`; neither needed for cadClaude.
+> `BUILD_ASSEMBLY=OFF` — not needed for cadClaude.
+>
+> `BUILD_SPREADSHEET=ON` — ElixiCAD's "Download for FreeCAD" export
+> (`elixifree/export/frozen.py`) imports `Spreadsheet` for its Params sheet.
+> Upstream's `CheckInterModuleDependencies.cmake` requires Draft for Spreadsheet
+> (and Draft pulls in TechDraw, Measure and Import), but Spreadsheet's App
+> library links only `FreeCADApp`; the fork skips that rule when `BUILD_GUI=OFF`
+> (residual patch, added 2026-12-09). Draft/TechDraw/Measure/Import stay OFF.
 >
 > `BUILD_CAM=OFF` — requires a C++ extension header (`CXX/Extensions.hxx`) not
 > available without the full CAM toolchain.

@@ -36,7 +36,12 @@ macro(CheckInterModuleDependencies)
     REQUIRES_MODS(BUILD_REVERSEENGINEERING BUILD_PART BUILD_MESH BUILD_POINTS)
     REQUIRES_MODS(BUILD_ROBOT              BUILD_PART)
     REQUIRES_MODS(BUILD_SKETCHER           BUILD_PART)
-    REQUIRES_MODS(BUILD_SPREADSHEET        BUILD_DRAFT)
+    # Fork (ElixiCAD headless): Spreadsheet's App library links only FreeCADApp;
+    # the Draft requirement only matters for GUI builds, so a headless build can
+    # carry Spreadsheet without Draft/TechDraw/Measure/Import.
+    if(BUILD_GUI)
+        REQUIRES_MODS(BUILD_SPREADSHEET        BUILD_DRAFT)
+    endif()
     REQUIRES_MODS(BUILD_SURFACE            BUILD_PART)
     REQUIRES_MODS(BUILD_TECHDRAW           BUILD_PART BUILD_PART_DESIGN BUILD_SPREADSHEET BUILD_MEASURE BUILD_IMPORT)
 endmacro(CheckInterModuleDependencies)
